@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LALA ASIF RentaCar - Premium Car Rental Service</title>
+    <link rel="icon" type="image/svg+xml" href="lg-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #c41e3a;
+            --secondary-color: #1a1a1a;
+            --accent-color: #f39c12;
+            --light-bg: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background: var(--secondary-color);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        .cta-btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            background: #a01729;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
+        }
+
+        /* ===== MOBILE NAVIGATION ===== */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .hamburger:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 4px 0;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -5px);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 80vh;
+            padding: 5rem 0 3rem;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.96), rgba(20, 20, 20, 0.96)), url('prado-1.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.1), transparent 28%), radial-gradient(circle at bottom right, rgba(196,30,58,0.16), transparent 32%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 3rem;
+            padding: 0 2rem;
+        }
+
+        .hero-text {
+            max-width: 620px;
+        }
+
+        .hero-text span {
+            display: inline-block;
+            background: rgba(255,255,255,0.08);
+            padding: 0.65rem 1rem;
+            border-radius: 999px;
+            color: #fff;
+            letter-spacing: 0.03em;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            line-height: 1.03;
+            margin-bottom: 1.2rem;
+            font-weight: 800;
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            max-width: 560px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 620px;
+            border-radius: 25px;
+            box-shadow: 0 35px 80px rgba(0,0,0,0.35);
+        }
+
+        .hero-dots,
+        .hero-dot {
+            display: none;
+        }
+
+        @media (max-width: 920px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-image {
+                order: 1;
+            }
+
+            .hero-text {
+                max-width: 100%;
+            }
+
+            .hero-text h1 {
+                font-size: 3.4rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image img {
+                max-width: 80%;
+            }
+        }
+
+        @media (max-width: 580px) {
+            .hero {
+                padding: 3rem 0 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.6rem;
+            }
+
+            .hero-text p {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: none;
+            }
+
+            .hero-image img {
+                max-width: 100%;
+            }
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #a01729;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(196, 30, 58, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-color);
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ===== SEARCH FORM ===== */
+        .search-form {
+            display: none;
+        }
+
+        /* ===== CATEGORY TABS ===== */
+        .category-tabs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding: 0 2rem;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #ddd;
+            background: white;
+            color: var(--text-dark);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary-color);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* ===== FEATURED CARS ===== */
+        .featured-cars {
+            padding: 4rem 2rem;
+            background: var(--light-bg);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .car-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            overflow: hidden;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .car-info {
+            padding: 1.5rem;
+        }
+
+        .car-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .car-category {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .car-desc {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .car-specs {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .spec-item i {
+            color: var(--primary-color);
+        }
+
+        .rent-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .rent-btn:hover {
+            background: #a01729;
+        }
+
+        /* ===== GALLERY SECTION ===== */
+        .gallery {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .lightbox-image {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            max-height: 80vh;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lightbox-close:hover {
+            color: var(--primary-color);
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            border: none;
+            font-size: 1.4rem;
+            padding: 0.9rem;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: var(--transition);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: var(--primary-color);
+        }
+
+        .lightbox-prev {
+            left: 10px;
+        }
+
+        .lightbox-next {
+            right: 10px;
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-weight: 600;
+        }
+
+        /* ===== HOW IT WORKS ===== */
+        .how-it-works {
+            padding: 4rem 2rem;
+            background: var(--light-bg);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .step p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ===== FEATURES ===== */
+        .features {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .feature h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .feature p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            padding: 4rem 2rem;
+            background: var(--light-bg);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .stars {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-text {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact {
+            padding: 4rem 2rem;
+            background: var(--secondary-color);
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+        }
+
+        .contact-item-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: #d0d0d0;
+        }
+
+        .sticky-actions {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            z-index: 2200;
+        }
+
+        .sticky-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1rem;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .sticky-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .sticky-btn.whatsapp {
+            background: #25d366;
+        }
+
+        .sticky-btn.phone {
+            background: var(--secondary-color);
+        }
+
+        .sticky-btn span {
+            display: inline-block;
+        }
+
+        @media (max-width: 480px) {
+            .sticky-btn span {
+                display: none;
+            }
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 1.2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 420px;
+            width: min(420px, 95%);
+            animation: slideUp 0.3s ease;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 0.8rem;
+        }
+
+        .modal-header h2 {
+            color: var(--text-dark);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #999;
+            transition: var(--transition);
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+
+        .close-btn:hover {
+            color: var(--primary-color);
+            background: rgba(196, 30, 58, 0.1);
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .modal-form label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .modal-form input {
+            padding: 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+            background: #fafbfc;
+        }
+
+        .modal-form input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.1);
+            background: white;
+        }
+
+        .modal-form input::placeholder {
+            color: #a0aec0;
+        }
+
+        .form-error {
+            color: #e53e3e;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+            font-weight: 500;
+        }
+
+        .form-error.show {
+            display: block;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-direction: row;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .submit-btn {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
+        }
+
+        .submit-btn:hover {
+            background: #a01729;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(196, 30, 58, 0.4);
+        }
+
+        .cancel-btn {
+            background: #f7fafc;
+            color: var(--text-dark);
+            border: 2px solid #e2e8f0;
+        }
+
+        .cancel-btn:hover {
+            background: #edf2f7;
+            border-color: #cbd5e0;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0d0d0d;
+            color: #999;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        /* ===== LOADING ANIMATION ===== */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary-color);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeOut 0.5s ease 2s forwards;
+        }
+
+        .loading.hide {
+            display: none;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                background: var(--secondary-color);
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                max-height: 0;
+                overflow: hidden;
+                transition: var(--transition);
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            }
+
+            nav.active {
+                max-height: 400px;
+                padding: 1rem 0;
+            }
+
+            nav a {
+                padding: 0.75rem 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                width: 100%;
+                display: block;
+            }
+
+            nav a:last-child {
+                border-bottom: none;
+            }
+
+            .hero {
+                height: 70vh;
+                min-height: 450px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 280px;
+                padding: 1rem 2rem;
+            }
+
+            .cars-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .modal-content {
+                width: 85%;
+                max-width: 320px;
+                padding: 1.2rem 0.8rem;
+                margin: 0 auto;
+            }
+
+            .modal-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .modal-buttons {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+
+            .modal-btn {
+                width: 100%;
+                padding: 1rem;
+                font-size: 0.95rem;
+            }
+
+            .lightbox-prev {
+                left: -50px;
+            }
+
+            .lightbox-next {
+                right: -50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-container {
+                padding: 0 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                height: 60vh;
+                min-height: 400px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-content {
+                padding: 0 1rem;
+            }
+
+            .btn-primary, .btn-secondary {
+                padding: 0.9rem 1.5rem;
+                font-size: 0.95rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .section-header p {
+                font-size: 0.9rem;
+            }
+
+            .car-card {
+                margin: 0 0.5rem;
+            }
+
+            .gallery-item {
+                margin: 0 0.25rem;
+            }
+
+            .contact h2 {
+                font-size: 1.8rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                max-width: 320px;
+                padding: 0.8rem 0.6rem;
+                margin: 0 auto;
+            }
+
+            .modal-header {
+                margin-bottom: 1rem;
+                padding-bottom: 0.6rem;
+            }
+
+            .modal-form {
+                gap: 0.8rem;
+            }
+
+            .modal-form input,
+            .modal-form select {
+                padding: 0.7rem;
+                font-size: 0.9rem;
+            }
+
+            .lightbox-prev,
+            .lightbox-next {
+                display: flex;
+            }
+
+            .lightbox-prev {
+                left: 8px;
+                padding: 0.75rem;
+            }
+
+            .lightbox-next {
+                right: 8px;
+                padding: 0.75rem;
+            }
+
+            .lightbox-counter {
+                bottom: -30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo"><img src="lala-g-logo.png" alt="LALA ASIF RentaCar Logo" height="50"></a>
+            <nav id="nav-menu">
+                <a href="#home">Home</a>
+                <a href="#cars">Cars</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#contact">Contact</a>
+                <button class="cta-btn">Book Now</button>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-text">
+                <span>Trusted Pakistan Car Rentals</span>
+                <h1>Best Pakistan Car Rentals</h1>
+                <p>Pakistan Car Rentals offers a wide range of vehicles on rent across major cities like Islamabad, Rawalpindi, Lahore, Peshawar, Faisalabad, Mirpur and Karachi. Whether you need a car for business trips, family vacations, or local city tours, our car rental services provide well-maintained vehicles.</p>
+                <div class="hero-buttons">
+                    <a href="#gallery" class="btn-primary">View All Cars →</a>
+                    <a href="#contact" class="btn-secondary">Contact Us</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="prado-1-hero.png" alt="Premium car rental">
+            </div>
+        </div>
+   
+    </section>
+
+    <!-- ===== FEATURED CARS ===== -->
+    <section class="featured-cars" id="cars">
+        <div class="section-header">
+            <h2>Featured Vehicles</h2>
+            <p>Browse our collection of premium vehicles available for rent</p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="category-tabs">
+            <button class="tab-btn active" data-category="all">All Cars</button>
+            <button class="tab-btn" data-category="economy">Economy</button>
+            <button class="tab-btn" data-category="comfort">Comfort</button>
+            <button class="tab-btn" data-category="premium">Premium</button>
+            <button class="tab-btn" data-category="suv">SUV</button>
+        </div>
+
+        <div class="cars-grid" id="cars-grid">
+            <!-- Car 1 -->
+            <div class="car-card" data-category="comfort">
+                <div class="car-image">
+                    <img src="civic.jpeg" alt="Honda Civic">
+                </div>
+                <div class="car-info">
+                    <div class="car-category">Comfort</div>
+                    <div class="car-name">Honda Civic</div>
+                    <div class="car-desc">Perfect for daily commute and weekend trips. Fuel-efficient with spacious interior.</div>
+                    <div class="car-specs">
+                        <span class="spec-item"><i class="fas fa-users"></i> 5 Seats</span>
+                        <span class="spec-item"><i class="fas fa-door-open"></i> 4 Doors</span>
+                    </div>
+                    <div class="car-specs">
+                        <span class="spec-item"><i class="fas fa-cog"></i> Automatic</span>
+                        <span class="spec-item"><i class="fas fa-gas-pump"></i> Petrol</span>
+                    </div>
+                    <button class="rent-btn book-btn" data-car="Honda Civic">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Car 2 -->
+            <div class="car-card" data-category="premium">
+                <div class="car-image">
+                    <img src="civic-black.jpeg" alt="Honda Civic Black">
+                </div>
+                <div class="car-info">
+                    <div class="car-category">Premium</div>
+                    <div class="car-name">Honda Civic Premium</div>
+                    <div class="car-desc">Luxury sedan with advanced features. Premium comfort for VIP clients and special occasions.</div>
+                    <div class="car-specs">
+                        <span class="spec-item"><i class="fas fa-users"></i> 5 Seats</span>
+                        <span class="spec-item"><i class="fas fa-door-open"></i> 4 Doors</span>
+                    </div>
+                    <div class="car-specs">
+                        <span class="spec-item"><i class="fas fa-cog"></i> Automatic</span>
+                        <span class="spec-item"><i class="fas fa-gas-pump"></i> Petrol</span>
+                    </div>
+                    <button class="rent-btn book-btn" data-car="Honda Civic Premium">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Car 3 -->
+            <div class="car-card" data-category="economy">
+                <div class="car-image">
+                    <img src="prado-1.jpeg" alt="Toyota Prado">
+                </div>
+                <div class="car-info">
+                    <div class="car-category">Economy</div>
+                    <div class="car-name">Toyota Prado</div>
+                    <div class="car-desc">Budget-friendly option without compromising on quality. Ideal for long drives and family trips.</div>
+                    <div class="car-specs">
+                        <span class="spec-item"><i class="fas fa-users"></i> 7 Seats</span>
+                        <span class="spec-item"><i class="fas fa-door-open"></i> 4 Doors</span>
+                    </div>
+                    <div class="car-specs">
+                        <span class="spec-item"><i class="fas fa-cog"></i> Manual</span>
+                        <span class="spec-item"><i class="fas fa-gas-pump"></i> Diesel</span>
+                    </div>
+                    <button class="rent-btn book-btn" data-car="Toyota Prado">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Car 4 -->
+            <div class="car-card" data-category="suv">
+                <div class="car-image">
+                    <img src="WhatsApp Image 2026-04-29 at 3.02.44 PM.jpeg" alt="SUV">
+                </div>
+                <div class="car-info">
+                    <div class="car-category">SUV</div>
+                    <div class="car-name">SUV Adventure Pro</div>
+                    <div class="car-desc">Powerful SUV for off-road adventures. High ground clearance and robust performance.</div>
+                    <div class="car-specs">
+                        <span class="spec-item"><i class="fas fa-users"></i> 7 Seats</span>
+                        <span class="spec-item"><i class="fas fa-door-open"></i> 4 Doors</span>
+                    </div>
+                    <div class="car-specs">
+                        <span class="spec-item"><i class="fas fa-cog"></i> Automatic</span>
+                        <span class="spec-item"><i class="fas fa-gas-pump"></i> Diesel</span>
+                    </div>
+                    <button class="rent-btn book-btn" data-car="SUV Adventure Pro">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Car 5 -->
+            <div class="car-card" data-category="comfort">
+                <div class="car-image">
+                    <img src="civic-wedding.jpeg" alt="Wedding Civic">
+                </div>
+                <div class="car-info">
+                    <div class="car-category">Comfort</div>
+                    <div class="car-name">Wedding Special Civic</div>
+                    <div class="car-desc">Perfect for weddings and special events. Elegant and spacious for memorable moments.</div>
+                    <div class="car-specs">
+                        <span class="spec-item"><i class="fas fa-users"></i> 5 Seats</span>
+                        <span class="spec-item"><i class="fas fa-door-open"></i> 4 Doors</span>
+                    </div>
+                    <div class="car-specs">
+                        <span class="spec-item"><i class="fas fa-cog"></i> Automatic</span>
+                        <span class="spec-item"><i class="fas fa-gas-pump"></i> Petrol</span>
+                    </div>
+                    <button class="rent-btn book-btn" data-car="Wedding Special Civic">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Car 6 -->
+            <div class="car-card" data-category="premium">
+                <div class="car-image">
+                    <img src="civic-for-duty.jpeg" alt="Civic for Duty">
+                </div>
+                <div class="car-info">
+                    <div class="car-category">Premium</div>
+                    <div class="car-name">Executive Civic</div>
+                    <div class="car-desc">Premium executive vehicle for business meetings and corporate events. Ultimate comfort and style.</div>
+                    <div class="car-specs">
+                        <span class="spec-item"><i class="fas fa-users"></i> 5 Seats</span>
+                        <span class="spec-item"><i class="fas fa-door-open"></i> 4 Doors</span>
+                    </div>
+                    <div class="car-specs">
+                        <span class="spec-item"><i class="fas fa-cog"></i> Automatic</span>
+                        <span class="spec-item"><i class="fas fa-gas-pump"></i> Petrol</span>
+                    </div>
+                    <button class="rent-btn book-btn" data-car="Executive Civic">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY SECTION ===== -->
+    <section class="gallery" id="gallery">
+        <div class="section-header">
+            <h2>Photo Gallery</h2>
+            <p>Check out our amazing fleet in action</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" data-gallery-index="0">
+                <img src="WhatsApp Image 2026-04-29 at 3.02.45 PM (1).jpeg" alt="Gallery 1">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            <div class="gallery-item" data-gallery-index="1">
+                <img src="WhatsApp Image 2026-04-29 at 3.02.45 PM (2).jpeg" alt="Gallery 2">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            <div class="gallery-item" data-gallery-index="2">
+                <img src="WhatsApp Image 2026-04-29 at 3.02.45 PM (3).jpeg" alt="Gallery 3">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            <div class="gallery-item" data-gallery-index="3">
+                <img src="WhatsApp Image 2026-04-29 at 3.02.46 PM.jpeg" alt="Gallery 4">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            <div class="gallery-item" data-gallery-index="4">
+                <img src="WhatsApp Image 2026-04-29 at 3.02.48 PM.jpeg" alt="Gallery 5">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            <div class="gallery-item" data-gallery-index="5">
+                <img src="WhatsApp Image 2026-04-29 at 3.02.56 PM.jpeg" alt="Gallery 6">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            <div class="gallery-item" data-gallery-index="6">
+                <img src="WhatsApp Image 2026-04-29 at 3.06.41 PM.jpeg" alt="Gallery 7">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            <div class="gallery-item" data-gallery-index="7">
+                <img src="WhatsApp Image 2026-04-29 at 3.06.42 PM.jpeg" alt="Gallery 8">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LIGHTBOX MODAL ===== -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose">&times;</button>
+            <button class="lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></button>
+            <img id="lightboxImage" src="" alt="Gallery Image" class="lightbox-image">
+            <button class="lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></button>
+            <div class="lightbox-counter"><span id="lightboxCounter">1</span> / <span id="lightboxTotal">8</span></div>
+        </div>
+    </div>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Simple and easy steps to rent your car</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-number"><i class="fas fa-search"></i></div>
+                <h3>Search & Select</h3>
+                <p>Browse our collection of cars and select the one that matches your needs and budget.</p>
+            </div>
+            <div class="step">
+                <div class="step-number"><i class="fas fa-calendar-check"></i></div>
+                <h3>Book Your Car</h3>
+                <p>Choose your pick-up and drop-off dates, then proceed to secure your reservation.</p>
+            </div>
+            <div class="step">
+                <div class="step-number"><i class="fas fa-credit-card"></i></div>
+                <h3>Complete Payment</h3>
+                <p>Finalize your booking by making a secure payment through our trusted payment gateway.</p>
+            </div>
+            <div class="step">
+                <div class="step-number"><i class="fas fa-road"></i></div>
+                <h3>Pick & Drive</h3>
+                <p>Pick up your car at the scheduled time and enjoy your journey with peace of mind.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="features">
+        <div class="section-header">
+            <h2>Why Choose Us?</h2>
+            <p>Experience the best car rental service with our premium features</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon"><i class="fas fa-money-bill-wave"></i></div>
+                <h3>Best Prices</h3>
+                <p>Competitive rates with no hidden charges. Get the best value for your money.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Full Insurance</h3>
+                <p>All vehicles come with comprehensive insurance coverage for complete protection.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon"><i class="fas fa-car"></i></div>
+                <h3>Wide Selection</h3>
+                <p>Choose from economy cars to premium SUVs for any occasion and budget.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                <h3>24/7 Support</h3>
+                <p>Round-the-clock customer service to assist you whenever you need help.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Quick Booking</h3>
+                <p>Rent a car in just 3 simple steps. Fast and hassle-free booking process.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                <h3>Multiple Locations</h3>
+                <p>Pick up and drop off at various locations across the city for your convenience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header">
+            <h2>What Our Customers Say</h2>
+            <p>⭐ 5.0 Rating with 24 Reviews on Google Maps</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"The driver was extremely professional, polite, and punctual. Smooth driving, excellent behavior, and very cooperative throughout the ride. Highly recommended!"</p>
+                <div class="testimonial-author">Waseem Iqbal</div>
+                <div class="testimonial-role">Verified Review • 5 months ago</div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Exceptional professionalism and top-quality vehicles. The entire experience was seamless and comfortable. Truly a 5-star rent-a-car company!"</p>
+                <div class="testimonial-author">Moeed 765</div>
+                <div class="testimonial-role">Verified Review • 4 months ago</div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Good service, neat & clean car with well knowledgeable driver. Safe drive and excellent service throughout!"</p>
+                <div class="testimonial-author">Shoaib Jhangir</div>
+                <div class="testimonial-role">Verified Review • 3 months ago</div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Lala Ji has a very nice personality and provides very nice service. God bless you always. Truly appreciated!"</p>
+                <div class="testimonial-author">Wajhat Ghumman</div>
+                <div class="testimonial-role">Verified Review • 2 months ago</div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Need and clean cars with excellent driver and safe drive. Highly recommended for all your travel needs!"</p>
+                <div class="testimonial-author">Ali Naz</div>
+                <div class="testimonial-role">Verified Review • 5 months ago</div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Nice travel, nice car, and have a nice driver. Professional service with smooth driving experience. Truly five stars!"</p>
+                <div class="testimonial-author">M Hamid</div>
+                <div class="testimonial-role">Verified Review • 5 months ago</div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="https://www.google.com/maps/place/Islamabad+rental+car+lala+g/@33.6937221,73.0144703,17z" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
+                <i class="fas fa-map"></i> View all 24 reviews on Google Maps →
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section class="contact" id="contact">
+        <h2>Get In Touch</h2>
+        <p style="color: #d0d0d0; margin-bottom: 2rem;">Need help? Contact us anytime</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+                <h3>Call Us</h3>
+                <p><a href="tel:03178379810" style="color: #fff; text-decoration: none; font-weight: 600;">+92 317 8379810</a></p>
+                <p style="font-size: 0.9rem; color: #aaa;">Available 24/7</p>
+            </div>
+            <div class="contact-item">
+                <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                <h3>Email Us</h3>
+                <p>lalaasifrentacar@gmail.com</p>
+                <p style="font-size: 0.9rem; color: #aaa;">Quick response guaranteed</p>
+            </div>
+            <div class="contact-item">
+                <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>Visit Us</h3>
+                <p>Markaz Rd, F-10 Markaz</p>
+                <p>F 10/4 F-10, Islamabad</p>
+                <p style="font-size: 0.9rem; color: #aaa;">Pakistan</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BOOKING MODAL ===== -->
+    <div class="sticky-actions">
+        <a href="https://wa.me/923178379810" target="_blank" rel="noreferrer" class="sticky-btn whatsapp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:03178379810" class="sticky-btn phone">
+            <i class="fas fa-phone"></i>
+        </a>
+    </div>
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book <span id="modalCarName"></span></h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form class="modal-form" id="bookingForm">
+                <div>
+                    <label for="customerName"><i class="fas fa-user"></i> Your Name</label>
+                    <input type="text" id="customerName" placeholder="Enter your full name" required>
+                    <div class="form-error" id="nameError">Please enter a valid name (min 3 characters)</div>
+                </div>
+                <div>
+                    <label for="customerPhone"><i class="fas fa-phone"></i> Phone Number</label>
+                    <input type="tel" id="customerPhone" placeholder="Enter your phone number" required>
+                    <div class="form-error" id="phoneError">Please enter a valid phone number (min 10 digits)</div>
+                </div>
+                <div>
+                    <label for="pickupDateModal"><i class="fas fa-calendar"></i> Pick-up Date</label>
+                    <input type="date" id="pickupDateModal" required>
+                    <div class="form-error" id="pickupDateError">Please select a future date</div>
+                </div>
+                <div>
+                    <label for="returnDateModal"><i class="fas fa-calendar"></i> Return Date</label>
+                    <input type="date" id="returnDateModal" required>
+                    <div class="form-error" id="returnDateError">Return date must be after pick-up date</div>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="modal-btn cancel-btn" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="modal-btn submit-btn"><i class="fas fa-whatsapp"></i> Proceed to WhatsApp</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>LALA ASIF RentaCar</h4>
+                <p style="margin-bottom: 1rem;">Premium car rental service providing quality vehicles and excellent customer service since 2020. Located in F-10, Islamabad.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#cars">Our Cars</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><a href="tel:03178379810"><i class="fas fa-phone"></i> +92 317 8379810</a></li>
+                    <li><a href="https://maps.google.com/?q=33.6937221,73.0144703"><i class="fas fa-map-marker-alt"></i> F-10 Markaz, Islamabad</a></li>
+                    <li><a href="https://wa.me/923178379810"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Google Maps</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LALA ASIF RentaCar.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== GALLERY LIGHTBOX =====
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        let currentGalleryIndex = 0;
+
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                currentGalleryIndex = index;
+                openLightbox(index);
+            });
+        });
+
+        function openLightbox(index) {
+            currentGalleryIndex = index;
+            const img = galleryItems[index].querySelector('img');
+            lightboxImage.src = img.src;
+            lightboxImage.alt = img.alt;
+            lightbox.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            updateLightboxCounter();
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showNextImage() {
+            currentGalleryIndex = (currentGalleryIndex + 1) % galleryItems.length;
+            openLightbox(currentGalleryIndex);
+        }
+
+        function showPrevImage() {
+            currentGalleryIndex = (currentGalleryIndex - 1 + galleryItems.length) % galleryItems.length;
+            openLightbox(currentGalleryIndex);
+        }
+
+        function updateLightboxCounter() {
+            document.getElementById('lightboxCounter').textContent = currentGalleryIndex + 1;
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxNext.addEventListener('click', showNextImage);
+        lightboxPrev.addEventListener('click', showPrevImage);
+
+        // Keyboard navigation for lightbox
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('show')) {
+                if (e.key === 'ArrowRight') showNextImage();
+                if (e.key === 'ArrowLeft') showPrevImage();
+                if (e.key === 'Escape') closeLightbox();
+            }
+        });
+
+        // Close lightbox on background click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // ===== OTHER FEATURES =====
+        // Get today's date
+        const today = new Date().toISOString().split('T')[0];
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Category Filter
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const carCards = document.querySelectorAll('.car-card');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const category = this.dataset.category;
+                carCards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                        setTimeout(() => card.style.opacity = '1', 10);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Modal Functionality
+        const modal = document.getElementById('bookingModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const bookingForm = document.getElementById('bookingForm');
+        const bookBtns = document.querySelectorAll('.book-btn');
+        const bookNowBtns = document.querySelectorAll('.book-now-btn');
+        let selectedCar = '';
+
+        const openBookingModal = (carName = '') => {
+            selectedCar = carName || 'Our Premium Fleet';
+            document.getElementById('modalCarName').textContent = selectedCar;
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        };
+
+        bookBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                openBookingModal(this.dataset.car);
+            });
+        });
+
+        bookNowBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                openBookingModal();
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        });
+
+        cancelBtn.addEventListener('click', () => {
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Form Validation and WhatsApp Redirect
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const pickupDate = document.getElementById('pickupDateModal').value;
+            const returnDate = document.getElementById('returnDateModal').value;
+
+            // Reset errors
+            document.getElementById('nameError').classList.remove('show');
+            document.getElementById('phoneError').classList.remove('show');
+            document.getElementById('pickupDateError').classList.remove('show');
+            document.getElementById('returnDateError').classList.remove('show');
+
+            let isValid = true;
+
+            // Validate name
+            if (!name || name.length < 3) {
+                document.getElementById('nameError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate phone
+            if (!phone || phone.length < 10) {
+                document.getElementById('phoneError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate pickup date
+            if (!pickupDate || new Date(pickupDate) <= new Date(today)) {
+                document.getElementById('pickupDateError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate return date
+            if (!returnDate || new Date(returnDate) <= new Date(pickupDate)) {
+                document.getElementById('returnDateError').classList.add('show');
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Format message for WhatsApp
+                const whatsappMessage = `Hello! I would like to book a ${selectedCar}.
+
+*Booking Details:*
+Name: ${name}
+Phone: ${phone}
+Pick-up Date: ${pickupDate}
+Return Date: ${returnDate}
+
+Please confirm availability and send me the pricing details.`;
+
+                // WhatsApp API link
+                const whatsappNumber = '923178379810';
+                const encodedMessage = encodeURIComponent(whatsappMessage);
+                const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+                // Open WhatsApp
+                window.open(whatsappURL, '_blank');
+
+                // Close modal
+                modal.classList.remove('show');
+                document.body.style.overflow = 'auto';
+                bookingForm.reset();
+            }
+        });
+
+        // Set minimum dates
+        document.getElementById('pickupDateModal').min = today;
+        document.getElementById('pickupDateModal').addEventListener('change', function() {
+            document.getElementById('returnDateModal').min = this.value;
+        });
+    </script>
+</body>
+</html>
